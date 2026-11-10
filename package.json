@@ -6,6 +6,9 @@
   "scripts": {
     "start": "node server.js",
     "test": "node tests/run-all.js",
+    "test:trie": "node tests/trie.test.js",
+    "benchmark:trie": "node scripts/benchmark-trie.js",
+    "logs": "node scripts/view-logs.js",
     "dev": "node server.js"
   },
   "keywords": [

@@ -81,3 +81,21 @@ The Coder implements the algorithm, performs internal static checks and unit tes
      - `- [x] 5. Did not fabricate results or use simulated mocks.`
      - `- [x] 6. Confirmed zero unhandled crashes across all chaos scenarios.`
 4. **Supreme Gatekeeper Rule**: If any evidence group is omitted, or if SLA metrics are missed, the Brain **immediately rejects** the report and orders remediation. Only when all checks pass does the Brain issue `[A2G] STATE: DONE`.
+
+### Skills & Automation Subsystem (Boost Edition)
+
+The A2G Protocol integrates a modular **Skill Execution Engine** that discovers, parses, and executes Antigravity skills across workspace, global user configurations, and installed plugins:
+
+1. **Discovery & Inspection**:
+   - `agentapi list-skills`: Lists all discovered skills, their scope (workspace / global / plugin), and executable script availability.
+   - `agentapi get-skill "<name>"`: Extracts the full `SKILL.md` frontmatter, operational directives, and scripts.
+2. **Direct Script Execution**:
+   - `agentapi run-skill "<name>" [args]`: Executes the skill's automated runner (e.g., `benchmark.js`, `scan.js`, `verify-syntax.js`) against the current workspace.
+3. **Sub-Agent Skill Binding**:
+   - `agentapi spawn-agent --role="<role>" --skill="<skill-name>" "<task>"`: Spawns a dedicated sub-agent pre-injected with the exact skill directives.
+4. **Built-in Boost Skills**:
+   - `a2g-speed-benchmark`: Automated micro-benchmark measuring ops/sec, p50/p95/p99, and Peak RSS RAM.
+   - `a2g-security-scanner`: Fast static security scanner for secrets, command injection, and path traversal.
+   - `a2g-deep-coder`: High-rigor algorithmic implementation with Big-O analysis and AST syntax verification.
+   - `a2g-blind-tester`: 100% algorithm-blind black-box QA auditor.
+   - `a2g-orchestrator`: Multi-agent bridge orchestration coordinator.

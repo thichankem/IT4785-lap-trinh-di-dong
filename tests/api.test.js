@@ -46,11 +46,11 @@ function makeRequest(port, path, method = 'GET', body = null) {
 async function runApiTests() {
     console.log('Testing: HTTP Endpoints & WebSocket Server Integration');
 
-    const testPort = 18765;
     const server = createHttpServer();
     const wss = attachWebSocketServer(server);
 
-    await new Promise((resolve) => server.listen(testPort, '127.0.0.1', resolve));
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const testPort = server.address().port;
 
     try {
         // 1. Test /health

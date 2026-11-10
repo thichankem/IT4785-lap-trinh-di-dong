@@ -14,6 +14,35 @@
   let currentContext = null;
   const pendingQueue = [];
 
+  const SuperLogger = {
+    buffer: [],
+    maxBuffer: 2000,
+    log(event, data = {}) {
+      const entry = {
+        timestamp: new Date().toISOString(),
+        client: 'gemini-web-content',
+        event,
+        data,
+        url: window.location.href
+      };
+      this.buffer.push(entry);
+      if (this.buffer.length > this.maxBuffer) this.buffer.shift();
+      try {
+        window.__A2G_DEBUG_LOGS__ = this.buffer;
+      } catch {}
+
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        try {
+          ws.send(JSON.stringify({
+            type: 'CLIENT_LOG',
+            event,
+            ...data
+          }));
+        } catch {}
+      }
+    }
+  };
+
   const ICONS = {
     geminiStar: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 7.5 7.5 12 2 12C7.5 12 12 16.5 12 22C12 16.5 16.5 12 22 12C16.5 12 12 7.5 12 2Z" fill="url(#gbGrad)"/><defs><linearGradient id="gbGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>`,
     grip: `<svg width="8" height="12" viewBox="0 0 8 14" fill="#71717a"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg>`,
@@ -22,7 +51,9 @@
     bolt: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
     plus: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
     sync: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg>`,
-    check: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+    check: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    sparkles: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
+    rocket: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`
   };
 
   function buildSetupPrompt() {
@@ -111,10 +142,15 @@ SUPREME GATEKEEPER RULE:
 - Reject any report missing raw logs, missing physical file checks, or failing SLA benchmarks.
 - Issue [A2G] STATE: DONE only after verified PASSED sign-off with 100% SLA compliance.
 
-ADMINISTRATION & WORKFLOW COMMANDS:
+ADMINISTRATION, WORKFLOW & SKILLS COMMANDS:
 - List sub-agents: \`agentapi list-agents\`
 - Stop sub-agent: \`agentapi stop-agent "tester"\`
 - Stop all sub-agents: \`agentapi stop-all\`
+- Turbo Boost Diagnostics & Cache: \`/boost\` (or \`/boost status\`, \`/boost clear\`, \`/boost benchmark\`)
+- List available skills: \`agentapi list-skills\` (or \`/skills\`)
+- Inspect skill specification: \`agentapi get-skill "<skill_name>"\`
+- Run skill script or task: \`agentapi run-skill "<skill_name>" [args]\` (or \`/run-skill "<skill_name>" [args]\`)
+- Spawn agent with bound skill: \`agentapi spawn-agent --role="coder" --skill="a2g-deep-coder" "<task>"\`
 
 ACTIVATION: Respond with the acknowledgement syntax below and STOP to await the user's prompt:
 [A2G]
@@ -191,6 +227,32 @@ and STOP to await instructions from Gemini Web.`;
       .gb-chat-active { background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; font-weight: 550; }
       .gb-add-btn { background: #18181b; color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); border-radius: 5px; padding: 2px 7px; font-size: 10px; font-weight: 500; cursor: pointer; }
       .gb-add-btn:hover { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+
+      #gb-skills-menu {
+        position: fixed; z-index: 10000000; background: #09090b; color: #f4f4f5;
+        border: 1px solid #27272a; border-radius: 12px; padding: 10px; width: 380px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.9); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 11.5px; max-height: 520px; user-select: none;
+      }
+      .gb-skill-card {
+        background: #141416; border: 1px solid #27272a; border-radius: 7px;
+        padding: 7px 9px; transition: border-color 0.12s ease;
+      }
+      .gb-skill-card:hover { border-color: #3f3f46; background: #18181b; }
+      .gb-skill-badge {
+        font-size: 9px; font-weight: 550; padding: 1px 5px; border-radius: 3px; text-transform: uppercase;
+      }
+      .gb-badge-workspace { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+      .gb-badge-global { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+      .gb-badge-plugin { background: rgba(168,85,247,0.15); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+      .gb-badge-script { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+      .gb-skill-act-btn {
+        border-radius: 4px; padding: 2px 7px; font-size: 10px; font-weight: 500; cursor: pointer; transition: all 0.12s ease;
+      }
+      .gb-btn-run { background: #1e3a5f; color: #93c5fd; border: 1px solid #2563eb; }
+      .gb-btn-run:hover { background: #2563eb; color: #ffffff; }
+      .gb-btn-prompt { background: #2e1065; color: #d8b4fe; border: 1px solid #7c3aed; }
+      .gb-btn-prompt:hover { background: #7c3aed; color: #ffffff; }
 
       #gb-toast-container {
         position: fixed; bottom: 24px; right: 24px; z-index: 10000001;
@@ -485,6 +547,125 @@ and STOP to await instructions from Gemini Web.`;
     });
   }
 
+  let cachedSkillsList = [];
+
+  function toggleSkillsMenu() {
+    let modal = document.getElementById('gb-skills-menu');
+    if (modal) return modal.remove();
+
+    injectStyles();
+    modal = document.createElement('div');
+    modal.id = 'gb-skills-menu';
+
+    const widget = document.getElementById('gb-widget');
+    if (widget) {
+      const rect = widget.getBoundingClientRect();
+      const menuWidth = 380;
+      let left = Math.min(Math.max(10, rect.left - 50), window.innerWidth - menuWidth - 10);
+      let top = rect.bottom + 8;
+      if (top + 450 > window.innerHeight && rect.top > 460) {
+        top = Math.max(10, rect.top - 460);
+      }
+      modal.style.left = `${left}px`;
+      modal.style.top = `${top}px`;
+    }
+
+    const renderList = (filter = '') => {
+      const q = (filter || '').trim().toLowerCase();
+      const filtered = cachedSkillsList.filter(s => !q || s.name.toLowerCase().includes(q) || (s.description && s.description.toLowerCase().includes(q)));
+      
+      let itemsHtml = '';
+      if (filtered.length === 0) {
+        itemsHtml = `<div style="padding:16px;text-align:center;color:#71717a;font-size:11px;">${cachedSkillsList.length === 0 ? 'Loading skills from bridge...' : 'No matching skills found.'}</div>`;
+      } else {
+        itemsHtml = filtered.map(s => `
+          <div class="gb-skill-card" data-skill="${s.name}">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-weight:600;color:#f4f4f5;font-size:11.5px;">${s.name}</span>
+                <span class="gb-skill-badge gb-badge-${s.scope}">${s.scope}</span>
+                ${s.hasScripts ? '<span class="gb-skill-badge gb-badge-script">Executable</span>' : ''}
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="gb-skill-act-btn gb-btn-run" data-skill="${s.name}" title="Execute skill on active workspace">Run</button>
+                <button class="gb-skill-act-btn gb-btn-prompt" data-skill="${s.name}" title="Inspect skill directives">Prompt</button>
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:#a1a1aa;line-height:1.35;max-height:42px;overflow:hidden;text-overflow:ellipsis;">
+              ${s.description || 'No description provided.'}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const container = modal.querySelector('#gb-skills-list-container');
+      if (container) {
+        container.innerHTML = itemsHtml;
+        container.querySelectorAll('.gb-btn-run').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const sName = btn.dataset.skill;
+            modal.remove();
+            injectAndSubmit(`agentapi run-skill "${sName}"`);
+          };
+        });
+        container.querySelectorAll('.gb-btn-prompt').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const sName = btn.dataset.skill;
+            modal.remove();
+            injectAndSubmit(`agentapi get-skill "${sName}"`);
+          };
+        });
+      }
+    };
+
+    window.__gb_render_skills__ = () => {
+      const search = modal.querySelector('#gb-skills-search');
+      renderList(search ? search.value : '');
+    };
+
+    modal.innerHTML = `
+      <div class="gb-menu-header">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#c084fc;">${ICONS.sparkles}</span>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.08em;color:#e4e4e7;text-transform:uppercase;">Antigravity Skills</span>
+        </div>
+        <span id="gb-skills-count" style="font-size:9.5px;color:#c084fc;background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.25);padding:1px 6px;border-radius:4px;">${cachedSkillsList.length} Available</span>
+      </div>
+      <div style="padding:0 0 6px 0;">
+        <input id="gb-skills-search" type="text" placeholder="Search skills by name or keyword..." style="width:100%;box-sizing:border-box;background:#18181b;color:#f4f4f5;border:1px solid #27272a;border-radius:6px;padding:5px 8px;font-size:11px;outline:none;" />
+      </div>
+      <div id="gb-skills-list-container" style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;"></div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const searchInput = modal.querySelector('#gb-skills-search');
+    searchInput.focus();
+    searchInput.oninput = () => renderList(searchInput.value);
+
+    // Fetch fresh skills if empty
+    if (cachedSkillsList.length === 0) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'LIST_SKILLS' }));
+      } else {
+        fetch('http://localhost:8765/api/skills')
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.skills) {
+              cachedSkillsList = d.skills;
+              const countEl = modal.querySelector('#gb-skills-count');
+              if (countEl) countEl.textContent = `${cachedSkillsList.length} Available`;
+              renderList(searchInput.value);
+            }
+          }).catch(() => {});
+      }
+    } else {
+      renderList();
+    }
+  }
+
   function createUI() {
     if (document.getElementById('gb-widget')) return;
     injectStyles();
@@ -504,6 +685,15 @@ and STOP to await instructions from Gemini Web.`;
         <span style="color:#71717a;">${ICONS.folder}</span>
         <span id="gb-proj-name" style="max-width:115px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${currentContext?.activeProject || 'antigravity-with-gemini-web'}</span>
         ${ICONS.chevron}
+      </button>
+      <button id="gb-skills-btn" class="gb-btn-pill" title="Browse and launch Antigravity Skills">
+        <span style="color:#c084fc;">${ICONS.sparkles}</span> <span>Skills</span>
+      </button>
+      <button id="gb-boost-btn" class="gb-btn-pill" title="Trigger Turbo Boost: Cache Warmup & Micro-Benchmark">
+        <span style="color:#f59e0b;">${ICONS.rocket}</span> <span>Boost</span>
+      </button>
+      <button id="gb-audit-btn" class="gb-btn-pill" title="Survey active project workspace (Phase 0)">
+        <span style="color:#10b981;">${ICONS.sync}</span> <span>Audit</span>
       </button>
       <button id="gb-setup-btn" class="gb-btn-pill" title="Inject A2G Protocol initiation prompt">
         <span style="color:#3b82f6;">${ICONS.bolt}</span> <span>Setup</span>
@@ -529,6 +719,9 @@ and STOP to await instructions from Gemini Web.`;
 
     autoBtn.onclick = () => { zeroTouch = !zeroTouch; updateAutoBtn(); };
     d.querySelector('#gb-proj-label').onclick = () => toggleProjectMenu();
+    d.querySelector('#gb-skills-btn').onclick = () => toggleSkillsMenu();
+    d.querySelector('#gb-boost-btn').onclick = () => injectAndSubmit('/boost');
+    d.querySelector('#gb-audit-btn').onclick = () => injectAndSubmit('agentapi get-context');
     d.querySelector('#gb-setup-btn').onclick = () => {
       if (typeof window !== 'undefined' && window.Notification && Notification.permission === 'default') {
         Notification.requestPermission();
@@ -553,6 +746,7 @@ and STOP to await instructions from Gemini Web.`;
         isExec = false;
         clearTimeout(execTimer);
         updateUI('Ready', '#3b82f6');
+        SuperLogger.log('WS_CONNECTED', { message: 'Connected to local server on port 8765' });
         if (!wasConnected) {
           wasConnected = true;
           notifyUser('A2G Bridge', 'Connected to local server on port 8765', 'success');
@@ -566,6 +760,7 @@ and STOP to await instructions from Gemini Web.`;
       ws.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
+          SuperLogger.log('WS_MSG_IN', { type: data.type, reqId: data.reqId });
           if ((data.type === 'INIT_ACK' || data.type === 'CONTEXT_UPDATED') && data.context) {
             currentContext = data.context;
             updateUI('Ready', '#3b82f6');
@@ -577,22 +772,39 @@ and STOP to await instructions from Gemini Web.`;
             handleAntigravityReport(data.report);
           } else if (data.type === 'INJECT_PROMPT' && data.prompt) {
             injectAndSubmit(data.prompt);
+          } else if (data.type === 'SKILLS_LIST' && data.skills) {
+            cachedSkillsList = data.skills;
+            const countEl = document.getElementById('gb-skills-count');
+            if (countEl) countEl.textContent = `${cachedSkillsList.length} Available`;
+            if (typeof window.__gb_render_skills__ === 'function') {
+              window.__gb_render_skills__();
+            }
+          } else if (data.type === 'SKILL_RESULT') {
+            notifyUser('Skill Completed', `${data.skill || 'Skill'} finished (exit: ${data.exitCode})`, data.exitCode === 0 ? 'success' : 'error');
+            handleResult({
+              command: `agentapi run-skill "${data.skill}"`,
+              exitCode: data.exitCode,
+              stdout: data.stdout || '',
+              stderr: data.stderr || ''
+            });
           }
         } catch {}
       };
 
-      ws.onclose = () => {
+      ws.onclose = (event) => {
         isExec = false;
         clearTimeout(execTimer);
         updateUI('Disconnected', '#71717a');
-        if (wasConnected) {
+        SuperLogger.log('WS_DISCONNECTED', { code: event?.code, reason: event?.reason });
+        if (!wasConnected) {
           wasConnected = false;
           notifyUser('A2G Bridge Alert', 'Lost connection to port 8765. Auto-reconnecting...', 'error');
         }
         setTimeout(connect, 2000);
       };
 
-      ws.onerror = () => {
+      ws.onerror = (err) => {
+        SuperLogger.log('WS_ERROR', { error: String(err) });
         try { if (ws) ws.close(); } catch {}
       };
     } catch {
@@ -615,6 +827,7 @@ and STOP to await instructions from Gemini Web.`;
     isExec = false;
     clearTimeout(execTimer);
     updateUI('Ready', '#3b82f6');
+    SuperLogger.log('ANTIGRAVITY_REPORT_RECEIVED', { length: reportText.length });
     notifyUser('A2G Report Arrived', 'Antigravity sub-agent delivered execution report', 'success');
 
     const out = `[A2G]\nSTATE: EXECUTED\nANTIGRAVITY VERIFIED REPORT:\n${reportText}\n\nINSTRUCTION: Analyze the execution data above to continue the plan or confirm [A2G] STATE: DONE.`;
@@ -625,6 +838,7 @@ and STOP to await instructions from Gemini Web.`;
     isExec = false;
     clearTimeout(execTimer);
     updateUI('Ready', '#3b82f6');
+    SuperLogger.log('EXEC_RESULT_RECEIVED', { command: res.command, exitCode: res.exitCode, outLen: (res.stdout || '').length });
 
     if (res.exitCode === 0) {
       notifyUser('Task Succeeded', (res.command ? `[${res.command.slice(0, 30)}] ` : '') + 'Exit 0', 'success');
@@ -642,6 +856,7 @@ and STOP to await instructions from Gemini Web.`;
   }
 
   function injectAndSubmit(text) {
+    SuperLogger.log('PROMPT_INJECT_DISPATCH', { length: text.length, snippet: text.slice(0, 100) });
     setTimeout(() => {
       const ed = document.querySelector('rich-textarea div[contenteditable="true"]') ||
         document.querySelector('div[contenteditable="true"][role="textbox"]') ||
@@ -669,7 +884,10 @@ and STOP to await instructions from Gemini Web.`;
           document.querySelector('.send-button-container button') ||
           document.querySelector('button:has(mat-icon[fonticon="send"])');
 
-        if (btn && !btn.disabled) btn.click();
+        if (btn && !btn.disabled) {
+          SuperLogger.log('AUTO_SUBMIT_CLICKED');
+          btn.click();
+        }
       }, 350);
     }, 250);
   }
@@ -682,12 +900,12 @@ and STOP to await instructions from Gemini Web.`;
     if (/^(?:import|from|def|class|function|var|let|const|public|private)\s+/i.test(trimmed)) return false;
     if (trimmed.startsWith('{') || trimmed.startsWith('[') || trimmed.startsWith('/*')) return false;
 
-    if (/^(?:agentapi|switch_project)\b/i.test(trimmed)) return true;
+    if (/^(?:agentapi|switch_project|\/boost|boost|\/skill|\/run-skill|\/skills)\b/i.test(trimmed)) return true;
 
     const firstLine = trimmed.split(/[\r\n]+/)[0].trim();
     const firstWord = (firstLine.split(/\s+/)[0] || '').toLowerCase().replace(/^[>$#]/, '');
     const shellWords = new Set([
-      'agentapi', 'switch_project',
+      'agentapi', 'switch_project', 'boost', '/boost', '/skill', '/run-skill', '/skills',
       'node', 'npm', 'npx', 'git', 'python', 'python3', 'py', 'pip', 'powershell', 'cmd',
       'dir', 'ls', 'cat', 'echo', 'mkdir', 'rm', 'del', 'rmdir', 'cp', 'copy', 'move', 'mv',
       'curl', 'wget', 'invoke-webrequest', 'invoke-restmethod', 'get-item', 'get-childitem',
@@ -729,7 +947,15 @@ and STOP to await instructions from Gemini Web.`;
     const preCodes = last.querySelectorAll('pre code, .code-container pre, pre, code-block pre');
     for (const block of preCodes) {
       const raw = block.innerText.trim();
-      if (raw && (raw.includes('agentapi send-message') || raw.includes('agentapi new-conversation') || raw.includes('agentapi get-conversation-metadata') || raw.includes('agentapi get-context') || raw.includes('switch_project'))) {
+      if (raw && (
+        raw.includes('agentapi') ||
+        raw.includes('switch_project') ||
+        raw.includes('/boost') ||
+        raw.includes('boost') ||
+        raw.includes('/skill') ||
+        raw.includes('/run-skill') ||
+        raw.includes('/skills')
+      )) {
         cmd = cleanCommand(raw);
         if (cmd) break;
       }
@@ -755,7 +981,7 @@ and STOP to await instructions from Gemini Web.`;
     }
 
     if (!cmd) {
-      const match = txt.match(/(?:^|\n)\s*(agentapi\s+[^\n\r]+)/i) || txt.match(/(?:^|\n)\s*(switch_project\s+[^\n\r]+)/i);
+      const match = txt.match(/(?:^|\n)\s*((?:agentapi\s+[^\n\r]+|switch_project\s+[^\n\r]+|\/boost\b[^\n\r]*|\/run-skill\s+[^\n\r]+|\/skill\s+[^\n\r]+|\/skills\b))/i);
       if (match && match[1]) cmd = match[1].trim();
     }
 

@@ -86,11 +86,13 @@ The Brain **automatically rejects** any sub-agent report lacking:
 ```
 .
 ├── server.js                  # Unified A2G Bridge server & orchestrator
+├── skill-manager.js           # Multi-source Skill Execution & Discovery Engine
+├── super-logger.js            # High-fidelity event logger & diagnostics
 ├── package.json               # Package configuration & scripts (npm start, npm test)
 ├── README.md                  # Project documentation
 ├── LICENSE                    # MIT License
 ├── CONTRIBUTING.md            # Contribution guidelines
-├── A2G_PROTOCOL.md            # Formal A2G Protocol Specification (v8.0)
+├── A2G_PROTOCOL.md            # Formal A2G Protocol Specification (v9.0 Boost Edition)
 ├── GEMINI_PROMPT.md           # Gemini Web initiation prompt
 ├── QUICK_PASTE_CONSOLE.js     # DevTools console script fallback
 ├── extension/                 # Chrome Extension (Manifest V3)
@@ -98,18 +100,23 @@ The Brain **automatically rejects** any sub-agent report lacking:
 │   ├── background.js
 │   ├── content.js
 │   └── icons/
-├── skills/                    # Antigravity agent skills
-│   ├── a2g-blind-tester/
-│   │   └── SKILL.md
-│   └── a2g-orchestrator/
-│       └── SKILL.md
+├── skills/                    # Antigravity agent skills & automated runners
+│   ├── a2g-blind-tester/      # 100% algorithm-blind black-box QA auditor
+│   ├── a2g-deep-coder/        # Senior algorithmic software engineer & AST validator
+│   ├── a2g-orchestrator/      # Bridge orchestration protocol coordinator
+│   ├── a2g-security-scanner/  # Static security scanner & secret leak auditor
+│   └── a2g-speed-benchmark/   # High-precision micro-benchmark runner (ops/sec, p50/p99)
 └── tests/                     # Automated test suite (100% pass rate)
-    ├── run-all.js             # Master test runner
+    ├── run-all.js             # Master test runner (9 test suites)
     ├── protocol.test.js       # Protocol & algorithmic directives
     ├── subagents.test.js      # Sub-agent registry & personas
     ├── executor.test.js       # Command parsing & sanitization
     ├── gatekeeper.test.js     # Zero-hallucination verification
-    └── api.test.js            # HTTP & WebSocket integration
+    ├── api.test.js            # HTTP & WebSocket integration
+    ├── comprehensive-system.test.js # Full end-to-end chaos & empirical benchmarks
+    ├── super-logger.test.js   # Diagnostics & telemetry verification
+    ├── skills.test.js         # Skill discovery, parsing & execution engine
+    └── boost.test.js          # Cache throughput & performance optimizations
 ```
 
 ## Quickstart
@@ -148,6 +155,9 @@ The floating toolbar attached to Gemini Web provides zero-touch control:
 - **Status Pill (`A2G: Ready / Executing / Disconnected`)**: Displays real-time bridge status. Click and drag to reposition (position persists across reloads).
 - **Project Selector (Folder Button)**: Opens workspace selector. Switch between active Antigravity projects, switch sessions, or spawn a fresh chat.
 - **Setup Button**: One-click injects the complete A2G Protocol initiation prompt into Gemini Web.
+- **Skills Button**: Opens the interactive Skills Drawer to browse, inspect, and execute any Antigravity skill directly from Gemini Web.
+- **Audit Button**: One-click dispatches `agentapi get-context` to audit the active repository.
+- **Boost Button**: One-click triggers `/boost` Turbo acceleration: flushes stale caches, pre-warms context and skills, and displays instant host micro-benchmarks.
 - **Auto / Manual Toggle**: 
   - `Auto`: Zero-Touch mode. Dispatched commands and sub-agent reports automatically execute and submit back to chat.
   - `Manual`: Displays results without automatically submitting.
@@ -169,12 +179,30 @@ Commands dispatched by Gemini Web Brain:
 
 | Command | Description |
 | :------ | :---------- |
-| `agentapi get-context` | Deep repository audit: directory tree, files, functions, and runtime. |
-| `agentapi list-agents` | List all registered sub-agents and their operational status. |
-| `agentapi spawn-agent --role="<role>" --title="<title>" "<task>"` | Initialize a new specialized sub-agent conversation. |
+| `/boost` | Turbo acceleration report: cache status, telemetry, discovered skills count, and host micro-benchmarks. |
+| `/boost clear` | Invalidate all context & skills caches and re-prime them in memory. |
+| `/boost benchmark` | Run empirical SLA micro-benchmarks (throughput, p50/p95/p99 latency, RAM). |
+| `agentapi get-context` | Deep repository audit: directory tree, files, functions, git telemetry, dependencies, and skills. |
+| `agentapi list-skills` (or `/skills`) | Discover and list all available skills (Workspace, Global, and Installed Plugins). |
+| `agentapi get-skill "<name>"` | Read full skill specification, operational directives, and runnable scripts. |
+| `agentapi run-skill "<name>" [args]` | Execute automated skill script or compile enriched prompt for sub-agent execution. |
+| `agentapi list-agents` | List all registered sub-agents, their bound skills, and operational status. |
+| `agentapi spawn-agent --role="<role>" [--skill="<skill>"] "<task>"` | Initialize a specialized sub-agent conversation with optional skill binding. |
 | `agentapi send-message "<role\|id>" "<task>"` | Dispatch a task to a sub-agent and await completion. |
 | `agentapi stop-agent "<role>"` | Stop an active sub-agent. |
 | `agentapi stop-all` | Stop all active sub-agents upon milestone completion. |
+
+## HTTP & WebSocket API
+
+| Endpoint | Method | Description |
+| :------- | :----- | :---------- |
+| `/api/skills` | `GET` | List all discovered skills (`?scope=workspace\|global\|plugin`). |
+| `/api/skills/get?name=<name>` | `GET` | Inspect full skill details, frontmatter, and scripts. |
+| `/api/skills/run` | `POST` | Execute skill script with `{ "skill": "...", "args": "..." }`. |
+| `/api/boost/status` | `GET` | Telemetry: CPU, memory, uptime, cached contexts, active subagents. |
+| `/api/boost/clear-cache` | `POST` | Invalidate context cache and re-scan skills. |
+| `/api/command` | `POST` | Execute shell or agentapi command. |
+| `/api/logs` | `GET` | Query high-fidelity structured logs from super-logger. |
 
 ## Troubleshooting & FAQ
 
@@ -189,7 +217,7 @@ Run the automated test suite:
 npm test
 ```
 
-All 5 test suites run sequentially with 100% assertion coverage.
+All 9 test suites run sequentially with 100% assertion coverage.
 
 ## License
 
