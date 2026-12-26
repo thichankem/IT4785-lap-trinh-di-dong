@@ -1,0 +1,80 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="300dp"
+    android:viewportWidth="400"
+    android:viewportHeight="300">
+
+    <!-- Golden Catalonian Desert Landscape -->
+    <path
+        android:fillColor="#F4A261"
+        android:pathData="M0,0h400v130h-400z" />
+    <path
+        android:fillColor="#E76F51"
+        android:pathData="M0,90h400v40h-400z" />
+
+    <!-- Still Blue Water / Horizon -->
+    <path
+        android:fillColor="#457B9D"
+        android:pathData="M0,130h400v35h-400z" />
+
+    <!-- Golden Cliffs / Crags on Horizon -->
+    <path
+        android:fillColor="#E9C46A"
+        android:pathData="M240,130 L260,95 L290,120 L330,90 L370,125 L400,105 L400,130 Z" />
+
+    <!-- Desolate Desert Ground -->
+    <path
+        android:fillColor="#DDA15E"
+        android:pathData="M0,165h400v135h-400z" />
+    <path
+        android:fillColor="#BC6C25"
+        android:pathData="M0,210h400v90h-400z" />
+
+    <!-- Surreal Rectangular Block / Shelf on the Left -->
+    <path
+        android:fillColor="#5A3A1A"
+        android:pathData="M0,180 L130,175 L115,300 L0,300 Z" />
+    <path
+        android:fillColor="#7F5539"
+        android:pathData="M0,180 L130,175 L125,190 L0,195 Z" />
+
+    <!-- Dead Olive Tree Branch -->
+    <path
+        android:fillColor="#281A10"
+        android:pathData="M35,180 L40,110 L45,110 L40,180 Z" />
+    <path
+        android:fillColor="#281A10"
+        android:pathData="M40,120 L95,115 L95,120 L40,125 Z" />
+
+    <!-- Melting Watch 1 (Draped over tree branch) -->
+    <path
+        android:fillColor="#8ECAE6"
+        android:pathData="M65,117 C85,110 90,135 88,160 C80,165 72,160 70,150 C68,135 60,130 65,117 Z" />
+    <path
+        android:fillColor="#219EBC"
+        android:pathData="M70,122 C82,118 85,135 83,152 C77,156 73,152 72,145 C70,135 66,130 70,122 Z" />
+
+    <!-- Melting Watch 2 (Draped over the shelf edge) -->
+    <path
+        android:fillColor="#E0FBFC"
+        android:pathData="M75,170 C105,168 115,185 110,215 C100,225 85,220 85,200 C85,185 70,185 75,170 Z" />
+    <path
+        android:fillColor="#98C1D9"
+        android:pathData="M80,175 C100,172 108,185 105,208 C97,216 88,212 88,198 C88,187 76,187 80,175 Z" />
+
+    <!-- Strange Dream Monster Silhouette in Center Ground -->
+    <path
+        android:fillColor="#CDB4DB"
+        android:pathData="M160,225 C180,195 240,195 270,220 C290,235 280,260 250,265 C210,270 170,265 155,245 Z" />
+
+    <!-- Melting Watch 3 (Draped over Monster) -->
+    <path
+        android:fillColor="#BEE1E6"
+        android:pathData="M185,215 C215,205 235,215 240,235 C230,248 210,248 200,240 C190,235 180,230 185,215 Z" />
+    <path
+        android:fillColor="#023047"
+        android:pathData="M205,225 L215,222"
+        android:strokeWidth="1.5"
+        android:strokeColor="#023047" />
+
+</vector>

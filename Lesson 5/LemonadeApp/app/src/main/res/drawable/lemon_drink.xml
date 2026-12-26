@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Glass Outline -->
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M65,50 L75,160 Q75,170 85,170 L115,170 Q125,170 125,160 L135,50 Z" />
+    <!-- Yellow Lemonade Liquid -->
+    <path
+        android:fillColor="#FFF59D"
+        android:pathData="M68,80 L75,160 Q75,170 85,170 L115,170 Q125,170 125,160 L132,80 Z" />
+    <!-- Ice Cubes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M85,95 h20 v20 h-20 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M95,125 h18 v18 h-18 z" />
+    <!-- Straw -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M110,30 L116,30 L102,150 L96,150 Z" />
+</vector>

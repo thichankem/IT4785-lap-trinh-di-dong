@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Sports</string>
+    <string name="list_fragment_label">Sports</string>
+    <string name="detail_fragment_label">Sport News</string>
+    <string name="back_button">Back</string>
+    <string name="news_title">News</string>
+    <string name="olympic_subtitle">Olympic Sport</string>
+    <string name="not_olympic_subtitle">Non-Olympic Sport</string>
+    <string name="player_count_caption">Players: %d</string>
+</resources>

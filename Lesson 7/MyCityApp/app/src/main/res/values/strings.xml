@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Hanoi Explorer</string>
+    <string name="city_subtitle">Khám phá Hà Nội</string>
+    <string name="back_button">Quay lại</string>
+    <string name="navigation_bottom">Bottom Navigation</string>
+    <string name="navigation_rail">Navigation Rail</string>
+    <string name="navigation_drawer">Navigation Drawer</string>
+    <string name="address_label">Địa chỉ</string>
+    <string name="opening_hours_label">Giờ mở cửa</string>
+    <string name="rating_label">Đánh giá</string>
+    <string name="highlights_label">Điểm nổi bật</string>
+</resources>

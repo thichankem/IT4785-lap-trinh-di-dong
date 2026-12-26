@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">30 Days of Wellness</string>
+    <string name="app_subtitle">Nuôi dưỡng Thân – Tâm – Trí mỗi ngày</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_physical">Thể chất</string>
+    <string name="filter_mental">Tinh thần</string>
+    <string name="filter_nutrition">Dinh dưỡng</string>
+    <string name="filter_habits">Thói quen</string>
+    <string name="filter_sleep">Giấc ngủ</string>
+    <string name="progress_label">Tiến độ thử thách 30 ngày</string>
+    <string name="completed">Đã hoàn thành</string>
+    <string name="not_completed">Chưa xong</string>
+    <string name="collapse">Thu gọn</string>
+    <string name="expand">Chi tiết hướng dẫn</string>
+</resources>

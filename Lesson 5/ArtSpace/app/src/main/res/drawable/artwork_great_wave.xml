@@ -1,0 +1,75 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="300dp"
+    android:viewportWidth="400"
+    android:viewportHeight="300">
+
+    <!-- Sky / Parchment Background -->
+    <path
+        android:fillColor="#EADEC9"
+        android:pathData="M0,0h400v300h-400z" />
+    <path
+        android:fillColor="#DECEB5"
+        android:pathData="M0,150h400v150h-400z" />
+
+    <!-- Mount Fuji in the Far Background -->
+    <path
+        android:fillColor="#3D5A80"
+        android:pathData="M180,210 L205,160 L230,210 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M198,175 L205,160 L212,175 Q205,178 198,175 Z" />
+
+    <!-- Secondary Wave (Middleground) -->
+    <path
+        android:fillColor="#1D3557"
+        android:pathData="M120,300 C150,220 220,200 270,220 C320,240 370,200 400,220 L400,300 Z" />
+    <path
+        android:fillColor="#457B9D"
+        android:pathData="M140,300 C170,235 230,220 270,235 C310,250 360,220 400,240 L400,300 Z" />
+    <path
+        android:fillColor="#F1FAEE"
+        android:pathData="M250,222 C265,212 280,215 295,225 C285,225 270,228 250,222 Z" />
+
+    <!-- Oshiokuri-bune (Slender Japanese Boat) -->
+    <path
+        android:fillColor="#C4A482"
+        android:pathData="M140,245 C200,240 260,250 310,265 L290,270 C240,258 180,250 140,252 Z" />
+
+    <!-- Great Cresting Wave (The Monster Wave) -->
+    <path
+        android:fillColor="#0B2545"
+        android:pathData="M0,300 L0,180 C40,160 80,120 70,80 C110,60 170,100 150,140 C170,120 200,140 180,170 C160,195 110,210 100,240 C120,225 150,230 160,250 C120,265 60,250 0,300 Z" />
+    <path
+        android:fillColor="#134074"
+        android:pathData="M0,300 L0,210 C35,190 65,150 60,110 C90,90 140,125 125,160 C145,145 170,160 155,185 C135,210 95,225 85,255 C105,245 130,250 135,265 C100,275 50,265 0,300 Z" />
+
+    <!-- Wave Claws / White Foam Spray -->
+    <path
+        android:fillColor="#EEF4F8"
+        android:pathData="M65,75 C75,55 95,50 110,60 C100,68 85,70 80,82 C72,82 68,78 65,75 Z" />
+    <path
+        android:fillColor="#EEF4F8"
+        android:pathData="M105,58 C120,40 145,45 160,65 C145,68 135,62 125,75 C115,70 110,62 105,58 Z" />
+    <path
+        android:fillColor="#EEF4F8"
+        android:pathData="M148,65 C162,55 180,68 185,85 C175,85 168,78 158,82 Z" />
+    <path
+        android:fillColor="#EEF4F8"
+        android:pathData="M145,135 C158,122 175,130 178,145 C168,145 160,138 150,142 Z" />
+
+    <!-- Foam droplets -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M120,42 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M175,52 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M195,82 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M165,115 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+
+</vector>

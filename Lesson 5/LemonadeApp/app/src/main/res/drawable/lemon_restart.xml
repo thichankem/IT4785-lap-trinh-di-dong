@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Empty Glass Outline -->
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M65,50 L75,160 Q75,170 85,170 L115,170 Q125,170 125,160 L135,50 Z" />
+    <path
+        android:fillColor="#B2EBF2"
+        android:pathData="M67,55 L75,158 Q75,165 85,165 L115,165 Q125,165 125,158 L133,55 Z" />
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M70,60 L77,155 Q77,162 86,162 L114,162 Q123,162 123,155 L130,60 Z" />
+</vector>

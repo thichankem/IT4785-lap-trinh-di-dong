@@ -1,0 +1,74 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="300dp"
+    android:viewportWidth="400"
+    android:viewportHeight="300">
+
+    <!-- Dark Chiaroscuro Background -->
+    <path
+        android:fillColor="#151719"
+        android:pathData="M0,0h400v300h-400z" />
+
+    <!-- Ochre Jacket / Garment -->
+    <path
+        android:fillColor="#8C6239"
+        android:pathData="M110,300 C125,230 160,190 190,170 L250,170 C280,195 310,240 325,300 Z" />
+    <path
+        android:fillColor="#684725"
+        android:pathData="M120,300 C135,240 170,210 195,185 L245,185 C275,210 295,245 310,300 Z" />
+
+    <!-- White Collar -->
+    <path
+        android:fillColor="#F4F1DE"
+        android:pathData="M185,160 Q215,180 240,165 Q220,190 185,160 Z" />
+
+    <!-- Delicate Neck -->
+    <path
+        android:fillColor="#E8C6AA"
+        android:pathData="M190,140 Q215,175 235,140 Z" />
+
+    <!-- Three-Quarter Profile Face -->
+    <path
+        android:fillColor="#F7D8BA"
+        android:pathData="M185,120 C185,85 198,70 215,70 C235,70 245,85 245,120 C245,145 232,156 215,156 C198,156 185,145 185,120 Z" />
+
+    <!-- Blue Turban Top -->
+    <path
+        android:fillColor="#1D4E89"
+        android:pathData="M180,90 C175,55 200,40 230,45 C250,50 258,68 255,95 C250,75 235,65 215,65 C195,65 185,75 180,90 Z" />
+
+    <!-- Yellow Turban Scarf / Tail -->
+    <path
+        android:fillColor="#E09F3E"
+        android:pathData="M235,55 C255,50 270,70 265,100 C270,130 260,180 255,220 L240,220 C245,180 255,130 248,100 C242,75 230,65 235,55 Z" />
+
+    <!-- Luminous Large Pearl Earring -->
+    <path
+        android:fillColor="#D8E2DC"
+        android:pathData="M192,135 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M194,132 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+
+    <!-- Over-the-shoulder Gaze (Eye) -->
+    <path
+        android:fillColor="#2D201A"
+        android:pathData="M198,105 a3,2 0 1,0 6,0 a3,2 0 1,0 -6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M199,104 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+
+    <!-- Soft Nose Bridge -->
+    <path
+        android:fillColor="#DBB08E"
+        android:pathData="M207,105 L210,120 L205,122 Z" />
+
+    <!-- Slightly Parted Lips (Rose Pink) -->
+    <path
+        android:fillColor="#C85A5A"
+        android:pathData="M200,135 Q208,133 216,135 Q208,142 200,135 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M206,136 a1,0.8 0 1,0 2,0 a1,0.8 0 1,0 -2,0" />
+
+</vector>

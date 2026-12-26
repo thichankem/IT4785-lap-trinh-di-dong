@@ -1,0 +1,85 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="300dp"
+    android:viewportWidth="400"
+    android:viewportHeight="300">
+
+    <!-- Deep Midnight Sky -->
+    <path
+        android:fillColor="#0D1B2A"
+        android:pathData="M0,0h400v300h-400z" />
+
+    <!-- Sky Swirls and Atmosphere -->
+    <path
+        android:fillColor="#1B263B"
+        android:pathData="M0,80 Q100,20 200,80 T400,60 L400,220 L0,220 Z" />
+    <path
+        android:fillColor="#28385E"
+        android:pathData="M0,110 Q120,50 220,110 T400,90 L400,200 L0,200 Z" />
+
+    <!-- Swirling Cosmic Waves -->
+    <path
+        android:fillColor="#415A77"
+        android:pathData="M80,100 C150,60 220,140 280,100 C320,70 350,110 400,100 L400,130 C350,140 310,100 270,120 C210,160 140,80 80,120 Z" />
+    <path
+        android:fillColor="#778DA9"
+        android:pathData="M120,95 C170,70 210,120 250,95 C280,75 310,95 340,90 L340,105 C310,110 280,90 250,110 C210,135 170,85 120,110 Z" />
+
+    <!-- Distant Blue Hills / Village Horizon -->
+    <path
+        android:fillColor="#101D2D"
+        android:pathData="M0,210 Q100,195 200,210 T400,200 L400,300 L0,300 Z" />
+    <path
+        android:fillColor="#09111A"
+        android:pathData="M0,235 Q150,220 300,240 T400,230 L400,300 L0,300 Z" />
+
+    <!-- Village Church Spire -->
+    <path
+        android:fillColor="#0F1F2C"
+        android:pathData="M230,250 L238,180 L246,250 Z" />
+    <path
+        android:fillColor="#0F1F2C"
+        android:pathData="M225,250 h26 v30 h-26 z" />
+
+    <!-- Golden Stars with Halos -->
+    <!-- Star 1 -->
+    <path
+        android:fillColor="#44FFE785"
+        android:pathData="M70,50 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0" />
+    <path
+        android:fillColor="#FFF3B0"
+        android:pathData="M81,50 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- Star 2 -->
+    <path
+        android:fillColor="#44FFE785"
+        android:pathData="M160,40 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <path
+        android:fillColor="#FFF3B0"
+        android:pathData="M170,40 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
+    <!-- Star 3 -->
+    <path
+        android:fillColor="#44FFE785"
+        android:pathData="M260,65 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path
+        android:fillColor="#FFF3B0"
+        android:pathData="M272,65 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+
+    <!-- Radiant Crescent Moon -->
+    <path
+        android:fillColor="#44FFD166"
+        android:pathData="M330,45 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M352,25 A22,22 0 1,0 376,65 A20,20 0 1,1 352,25 Z" />
+
+    <!-- Foreground Cypress Tree (Dramatic Silhouette) -->
+    <path
+        android:fillColor="#071910"
+        android:pathData="M45,300 C30,220 20,130 50,60 C58,110 54,160 62,200 C68,140 76,90 85,115 C95,145 88,205 92,250 C95,275 92,290 95,300 Z" />
+    <path
+        android:fillColor="#112E1E"
+        android:pathData="M52,300 C40,240 32,150 54,90 C60,130 56,170 65,220 C72,160 80,120 86,140 C94,165 89,215 90,260 Z" />
+
+</vector>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Race Tracker</string>
+    <string name="run_a_race">Run a race</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="reset">Reset</string>
+    <string name="progress_percentage">%d%%</string>
+    <string name="max_progress">100%</string>
+</resources>

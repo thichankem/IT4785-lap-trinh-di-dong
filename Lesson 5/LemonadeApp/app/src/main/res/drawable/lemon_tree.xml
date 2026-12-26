@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Tree Trunk -->
+    <path
+        android:fillColor="#795548"
+        android:pathData="M92,120h16v60h-16z" />
+    <!-- Tree Foliage -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M100,30 a45,45 0 1,0 0,90 a45,45 0 1,0 0,-90" />
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M70,80 a35,35 0 1,0 0,50 a35,35 0 1,0 0,-50" />
+    <path
+        android:fillColor="#43A047"
+        android:pathData="M130,80 a35,35 0 1,0 0,50 a35,35 0 1,0 0,-50" />
+    <!-- Yellow Lemons on Tree -->
+    <path
+        android:fillColor="#FFEE58"
+        android:pathData="M80,65 a10,12 0 1,0 20,0 a10,12 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFEE58"
+        android:pathData="M115,75 a10,12 0 1,0 20,0 a10,12 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFEE58"
+        android:pathData="M95,100 a10,12 0 1,0 20,0 a10,12 0 1,0 -20,0" />
+</vector>

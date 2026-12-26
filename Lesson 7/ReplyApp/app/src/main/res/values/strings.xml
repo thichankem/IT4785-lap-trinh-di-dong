@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Reply</string>
+    <string name="tab_inbox">Inbox</string>
+    <string name="tab_sent">Sent</string>
+    <string name="tab_drafts">Drafts</string>
+    <string name="tab_spam">Spam</string>
+    <string name="navigation_back">Back</string>
+    <string name="navigation_drawer">Navigation Drawer</string>
+    <string name="navigation_rail">Navigation Rail</string>
+    <string name="navigation_bottom">Bottom Navigation</string>
+    <string name="reply">Reply</string>
+    <string name="reply_all">Reply All</string>
+    <string name="logo">Reply Logo</string>
+    <string name="profile">Profile</string>
+    <string name="details_screen">Details Screen</string>
+</resources>

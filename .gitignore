@@ -1,32 +1,13 @@
-# Dependencies
-node_modules/
-package-lock.json.backup
-
-# Logs
-logs/
-*.log
-*.jsonl
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Environment and sensitive data
-.env
-.env.local
-.env.*.local
-.antigravity-env.json
-
-# Runtime & Temporary data
-tmp/
-temp/
-subagents.json
-gemini-bridge/
+# Android / Gradle build outputs
+**/build/
+**/.gradle/
+**/local.properties
+**/*.iml
+**/.idea/
+*.apk
+*.aab
+*.zip
 
 # OS files
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Testing & Coverage
-coverage/
-.nyc_output/

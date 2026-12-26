@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Bookshelf</string>
+    <string name="search_hint">Tìm sách (vd: android, kotlin)...</string>
+    <string name="loading">Đang tải sách...</string>
+    <string name="loading_failed">Không thể tải dữ liệu sách.</string>
+    <string name="retry">Thử lại</string>
+    <string name="close">Đóng</string>
+</resources>

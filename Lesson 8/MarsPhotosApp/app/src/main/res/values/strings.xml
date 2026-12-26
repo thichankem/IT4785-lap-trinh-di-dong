@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Mars Photos</string>
+    <string name="loading">Đang tải ảnh...</string>
+    <string name="loading_failed">Không thể tải dữ liệu.</string>
+    <string name="retry">Thử lại</string>
+    <string name="mars_photo">Ảnh sao Hỏa</string>
+</resources>

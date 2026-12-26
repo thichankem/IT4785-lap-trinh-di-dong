@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Art Space</string>
+
+    <!-- Artwork 1 -->
+    <string name="artwork_1_title">The Starry Night</string>
+    <string name="artwork_1_artist">Vincent van Gogh</string>
+    <string name="artwork_1_year">1889</string>
+    <string name="artwork_1_description">The Starry Night depicts the view from the east-facing window of Vincent van Gogh\'s asylum room at Saint-Rémy-de-Provence.</string>
+
+    <!-- Artwork 2 -->
+    <string name="artwork_2_title">Mona Lisa</string>
+    <string name="artwork_2_artist">Leonardo da Vinci</string>
+    <string name="artwork_2_year">1503</string>
+    <string name="artwork_2_description">A half-length portrait painting by the Italian artist Leonardo da Vinci, considered an archetypal masterpiece of the Italian Renaissance.</string>
+
+    <!-- Artwork 3 -->
+    <string name="artwork_3_title">The Great Wave off Kanagawa</string>
+    <string name="artwork_3_artist">Katsushika Hokusai</string>
+    <string name="artwork_3_year">1831</string>
+    <string name="artwork_3_description">A woodblock print by the Japanese ukiyo-e artist Hokusai, depicting towering waves framing Mount Fuji in the background.</string>
+
+    <!-- Artwork 4 -->
+    <string name="artwork_4_title">Girl with a Pearl Earring</string>
+    <string name="artwork_4_artist">Johannes Vermeer</string>
+    <string name="artwork_4_year">1665</string>
+    <string name="artwork_4_description">An oil painting depicting a European girl wearing an exotic dress, an oriental turban, and a large pearl earring.</string>
+
+    <!-- Artwork 5 -->
+    <string name="artwork_5_title">The Persistence of Memory</string>
+    <string name="artwork_5_artist">Salvador Dalí</string>
+    <string name="artwork_5_year">1931</string>
+    <string name="artwork_5_description">A surrealist painting famous for its melting pocket watches in a desolate dreamscape landscape.</string>
+
+    <!-- Buttons -->
+    <string name="btn_previous">Previous</string>
+    <string name="btn_next">Next</string>
+</resources>
